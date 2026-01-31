@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lão Hạc - Tác phẩm văn học</title>
+    <style>
+        :root {
+            --primary-gold: #b58900;
+            --dark-gold: #856404;
+            --light-gold: #ffc107;
+            --bg-cream: #fdf6e3;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --nav-bg: rgba(181, 137, 0, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding-top: 70px;
+            background-color: var(--bg-cream);
+            color: #333;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-logo {
+            margin-left: 5%;
+            font-weight: bold;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            margin-right: 5%;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 18px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.15);
+            font-size: 0.95em;
+        }
+
+        .nav-links a:hover {
+            background: var(--white);
+            color: var(--primary-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Container & Content */
+        .container {
+            max-width: 900px;
+            margin: 20px auto 40px;
+            padding: 40px;
+            background-color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 166px;
+            border-radius: 16px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee8d5;
+        }
+
+        h1 {
+            color: var(--primary-gold);
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .author {
+            font-style: italic;
+            color: #777;
+            font-size: 1.1em;
+        }
+
+        .book-cover {
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .book-cover:hover { transform: scale(1.05); }
+
+        .book-cover img {
+            max-width: 220px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        section { margin-top: 40px; }
+
+        h2 {
+            color: var(--dark-gold);
+            border-left: 5px solid var(--light-gold);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        p { text-align: justify; margin-bottom: 15px; }
+
+        .quote-box {
+            background-color: #fff3cd;
+            border-left: 6px solid var(--light-gold);
+            padding: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--dark-gold);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.2em;
+        }
+
+        .video-ai {
+            width: 100%;
+            max-width: 750px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: block;
+            margin: 40px auto;
+            border: 5px solid white;
+        }
+
+        .contact-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #eee8d5;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+        }
+
+        .fb { background-color: #1877f2; }
+        .ins { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .gm { background-color: #ea4335; }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--dark-gold);
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { flex-direction: column; gap: 8px; padding: 12px 0; }
+            .nav-logo { margin: 0; font-size: 1.1em; }
+            .nav-links { margin: 0; gap: 8px; }
+            .nav-links a { padding: 6px 12px; font-size: 0.85em; }
+            .container { margin: 10px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng tối giản -->
+    <nav class="navbar">
+        <div class="nav-logo">Dự án Lão Hạc</div>
+        <div class="nav-links">
+            <a href="https://drive.google.com/file/d/1RLPMnK3eOggIV_aaThkHYGLdqeZpEkI8/view?usp=drivesdk" target="_blank">
+                🎥 Xem Video
+            </a>
+            <a href="https://drive.google.com/file/d/1R7N2J3PofWDtSr78Kh4FiidC_XX21INU/view?usp=drivesdk" target="_blank">
+                🎵 Nghe MP3
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Lão Hạc</h1>
+            <p class="author">Tác giả: Nam Cao</p>
+            <div class="book-cover">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtTVYvQWmu7wNO3AGszAkwNDvNo9sSHVrEvA&s" alt="Ảnh bìa sách Lão Hạc">
+            </div>
+        </header>
+
+        <section id="summary">
+            <h2>Tóm tắt nội dung</h2>
+            <p>
+                "Lão Hạc" là một truyện ngắn kiệt tác của nhà văn Nam Cao, ra đời năm 1943. Tác phẩm không chỉ là một bức tranh hiện thực về số phận bi thảm của người nông dân Việt Nam trước Cách mạng, mà còn là một bài ca về phẩm giá con người.
+            </p>
+        </section>
+
+        <section>
+            <video autoplay loop muted class="video-ai">
+                <source src="hue.mp4" type="video/mp4">
+                Trình duyệt không hỗ trợ video.
+            </video>
+        </section>
+
+        <section>
+            <h2>Trích dẫn kinh điển</h2>
+            <div class="quote-box">
+                <p>"Một người đau chân có lúc nào quên được cái chân đau của mình để nghĩ đến một cái gì khác đâu..."</p>
+            </div>
+        </section>
+
+        <!-- Đã xóa phần âm thanh giới thiệu tại đây -->
+
+        <section class="contact-section">
+            <h2>Kết nối với Nguyễn Thị Kim Huệ</h2>
+            <div class="contact-container">
+                <a href="https://facebook.com/share/1GynNESYWN" target="_blank" class="contact-item fb">Facebook</a>
+                <a href="https://instagram.com/hrancuti_/igsh=empzeWttqODFIYmsz&utm_source=qr" target="_blank" class="contact-item ins">Instagram</a>
+                <a href="mailto:kimhuenguyen28@gmail.com" class="contact-item gm">Email</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2024 - Dự án văn học "Lão Hạc" - Thiết kế bởi Kim Huệ</p>
+        </footer>
+    </div>
+
+</body>
+</html>
